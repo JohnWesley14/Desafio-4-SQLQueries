@@ -23,7 +23,6 @@ status_email BOOLEAN,
 data_email VARCHAR(50)
 );
 
-USE  db_cnh_social;
 UPDATE tb_inscricoes_cnh_social SET 
 	data_nascimento = STR_TO_DATE(data_nascimento, '%d/%m/%Y'),
 	created_at = STR_TO_DATE(created_at, '%d/%m/%Y %H:%i'),
@@ -93,7 +92,7 @@ SELECT nis, COUNT(*) AS Pessoas_Mesmo_Nis FROM tb_inscricoes_cnh_social GROUP BY
 SELECT numero_protocolo, COUNT(*) AS Pessoas_Mesmo_Protocolo FROM tb_inscricoes_cnh_social GROUP BY numero_protocolo having COUNT(*) >1;
 
 -- 25. Telefone vazio ou inválido
-SELECT * from tb_inscricoes_cnh_social WHERE telefone IS NULL;
+SELECT * from tb_inscricoes_cnh_social WHERE telefone IS NULL OR telefone NOT LIKE '(__)_______-____';
 
 -- 26. Email vazio ou sem @
 SELECT * FROM tb_inscricoes_cnh_social WHERE email IS NULL OR email NOT LIKE '%@%';
@@ -113,7 +112,3 @@ SELECT cidade, COUNT(*) AS Total_Inscritos, COUNT(CASE WHEN eh_pcd =1 then 1 end
 
 -- 30. Candidatos prioritários, PCD, maior de idade, email enviado e categoria preenchida
 SELECT * FROM tb_inscricoes_cnh_social WHERE eh_pcd = 1 AND data_nascimento <= '2008-6-16' AND status_email = 1 AND (categoria_desejada = 'A' OR categoria_desejada = 'B');
-
-
-
-
